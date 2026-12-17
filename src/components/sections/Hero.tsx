@@ -1,116 +1,265 @@
+import { lazy, Suspense } from 'react';
 import { motion } from 'framer-motion';
-import { Typewriter } from 'react-simple-typewriter';
-import { ArrowRight, Download } from 'lucide-react';
-import { Button } from '../ui/Button';
-import { Scene } from '../ui/Scene';
+import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, MapPin } from 'lucide-react';
+import profileImg from '../../assets/janakeesh.jpg';
 import { developer } from '../../data/portfolio';
+import type { ResumeStatus } from '../../hooks/useResumeDownload';
+import { Button } from '../ui/Button';
 
-export const Hero = () => {
+const Scene = lazy(() =>
+  import('../ui/Scene').then((mod) => ({ default: mod.Scene }))
+);
+
+interface HeroProps {
+  onDownloadResume: () => void;
+  resumeStatus: ResumeStatus;
+}
+
+export const Hero = ({ onDownloadResume, resumeStatus }: HeroProps) => {
+  const scrollToSection = (id: string) => {
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section id="hero" component-name="Hero" className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden" aria-label="Hero Section">
-      {/* 3D Background Scene */}
-      <Scene />
+    <section
+      id="home"
+      aria-labelledby="hero-heading"
+      className="relative min-h-[100svh] xl:min-h-[min(100svh,960px)] flex flex-col justify-between pt-24 pb-10 sm:pt-28 sm:pb-12 overflow-hidden bg-obsidian border-b border-hairline"
+    >
+      {/* Subtle 3D Architectural Background */}
+      <Suspense fallback={null}>
+        <Scene />
+      </Suspense>
 
-      {/* Animated Background Blobs */}
-      <div className="absolute top-1/4 -left-20 w-72 h-72 bg-purple-600/30 rounded-full blur-[128px] animate-pulse" />
-      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-600/20 rounded-full blur-[128px] animate-pulse delay-1000" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-indigo-500/5 rounded-full blur-[160px]" />
+      {/* Sophisticated Midnight Navy & Blue Ambient Atmosphere */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_15%_15%,rgba(27,38,56,0.68)_0%,rgba(8,11,18,0.92)_68%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-0 w-[620px] h-[620px] rounded-full bg-[radial-gradient(circle,rgba(102,140,255,0.11)_0%,transparent_65%)]"
+      />
 
-      <div className="container mx-auto px-6 relative z-10 text-center">
+      <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 relative z-10 flex-1 flex flex-col justify-center">
+        {/* Top Editorial Metadata Bar */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="space-y-6 max-w-4xl mx-auto"
+          transition={{ duration: 0.5 }}
+          className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-7 border-b border-hairline"
         >
-          {/* Tagline */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm text-purple-400 text-sm font-medium mb-4"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-purple-500"></span>
+          <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em] sm:tracking-[0.2em] text-silver">
+            <MapPin size={13} className="text-electric shrink-0" aria-hidden="true" />
+            <span>{developer.location}</span>
+          </div>
+          <div className="flex items-center gap-2 text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] sm:tracking-[0.18em] text-silver">
+            <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ice opacity-60" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-ice" />
             </span>
-            <span>Available for New Projects</span>
+            <span>{developer.specialization}</span>
+          </div>
+        </motion.div>
+
+        {/* Main 12-Column Editorial Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Typography Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 min-w-0 space-y-6"
+          >
+            {/* Identity & Specialization Block */}
+            <div className="space-y-2.5">
+              <div className="space-y-1">
+                <p className="text-xs sm:text-sm font-mono uppercase tracking-[0.2em] sm:tracking-[0.28em] text-platinum">
+                  {developer.displayName}
+                </p>
+                <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] sm:tracking-[0.24em] text-electric">
+                  {developer.role.toUpperCase()}
+                </p>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5 text-[11px] font-mono uppercase tracking-[0.16em] text-ice">
+                  <span>{developer.specializationLines[0]}</span>
+                  <span aria-hidden="true" className="text-muted">
+                    /
+                  </span>
+                  <span>{developer.specializationLines[1]}</span>
+                </div>
+              </div>
+
+              <h1
+                id="hero-heading"
+                className="font-serif text-[2.25rem] sm:text-5xl md:text-6xl xl:text-[4.15rem] font-medium tracking-tight text-platinum leading-[1.07] pt-1"
+              >
+                {developer.headline}{' '}
+                <span className="block italic text-platinum-soft mt-1">
+                  {developer.headlineSecondary}
+                </span>
+              </h1>
+            </div>
+
+            <p className="text-base sm:text-lg text-silver max-w-2xl leading-relaxed font-light">
+              {developer.heroIntro}
+            </p>
+
+            {/* Primary Actions */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+              <Button
+                type="button"
+                variant="primary"
+                size="lg"
+                onClick={() => scrollToSection('projects')}
+                className="gap-2 group"
+              >
+                <span>Explore My Work</span>
+                <ArrowUpRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Button>
+
+              <Button
+                type="button"
+                variant="secondary"
+                size="lg"
+                onClick={onDownloadResume}
+                disabled={resumeStatus === 'checking'}
+                className="gap-2"
+              >
+                <Download size={16} className="text-electric" aria-hidden="true" />
+                <span>
+                  {resumeStatus === 'checking' ? 'Preparing PDF...' : 'Download Resume'}
+                </span>
+              </Button>
+
+              <Button
+                type="button"
+                variant="ghost"
+                size="lg"
+                onClick={() => scrollToSection('contact')}
+                className="text-platinum hover:text-electric border border-hairline hover:border-electric/45"
+              >
+                Get In Touch
+              </Button>
+            </div>
+
+            {/* Verified Editorial Anchors */}
+            <div className="pt-6 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted">
+                  Production Delivery
+                </p>
+                <p className="text-sm font-medium text-platinum mt-1">
+                  Six Live Client Websites
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted">
+                  Core Architecture
+                </p>
+                <p className="text-sm font-medium text-platinum mt-1">
+                  MERN Stack &amp; Python
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-muted">
+                  Industry Experience
+                </p>
+                <p className="text-sm font-medium text-platinum mt-1">
+                  Soukhya Tech Internship
+                </p>
+              </div>
+            </div>
           </motion.div>
 
-          {/* Name & Title */}
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight whitespace-nowrap">
-            Hi, I'm <span className="text-gradient">{developer.name}</span>
-          </h1>
-          
-          <div className="text-xl md:text-2xl lg:text-3xl font-medium text-slate-300 h-20">
-            <span className="mr-3">{developer.title}</span>
-            <span className="text-purple-400">
-              <Typewriter
-                words={[
-                  'Building scalable websites',
-                  'AI-powered platforms',
-                  'Cloud-native solutions',
-                  'Interactive User Experiences'
-                ]}
-                loop={0}
-                cursor
-                cursorStyle='|'
-                typeSpeed={70}
-                deleteSpeed={50}
-                delaySpeed={2000}
+          {/* Right Portrait Frame */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="relative w-full max-w-sm lg:max-w-md">
+              {/* Architectural Corner Accents */}
+              <span
+                aria-hidden="true"
+                className="absolute -top-2.5 -left-2.5 w-6 h-6 border-t border-l border-electric/65"
               />
-            </span>
-          </div>
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-2.5 -right-2.5 w-6 h-6 border-b border-r border-electric/65"
+              />
 
-          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            {developer.summary}
-          </p>
+              <div className="luxury-surface rounded-2xl p-3">
+                <div className="relative overflow-hidden rounded-xl aspect-[4/4.6] bg-obsidian border border-hairline">
+                  <img
+                    src={profileImg}
+                    alt="Portrait of Janakeesh Hegde, Software Engineer"
+                    className="w-full h-full object-cover object-top"
+                    loading="eager"
+                    fetchPriority="high"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent opacity-85"
+                  />
 
-          {/* CTAs */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-8">
-            <Button variant="primary" size="lg" className="w-full sm:w-auto group">
-              View My Works
-              <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Button>
-            <Button variant="secondary" size="lg" className="w-full sm:w-auto group">
-              My Resume
-              <Download className="ml-2 w-5 h-5 group-hover:translate-y-1 transition-transform" />
-            </Button>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex items-center justify-center gap-6 pt-12">
-            {developer.socials.map((social) => (
-              <motion.a
-                key={social.name}
-                href={social.url}
-                whileHover={{ scale: 1.1, y: -2 }}
-                className="p-3 rounded-full bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-all"
-                title={social.name}
-              >
-                <social.icon size={24} />
-              </motion.a>
-            ))}
-          </div>
-        </motion.div>
+                  <div className="absolute bottom-0 inset-x-0 p-5 flex items-end justify-between gap-3">
+                    <div>
+                      <p className="font-serif text-xl font-medium text-platinum">
+                        {developer.name}
+                      </p>
+                      <p className="text-xs font-mono text-ice mt-0.5">
+                        {developer.role}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={developer.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Janakeesh Hegde on GitHub"
+                        title="GitHub — github.com/JanakeeshHegde"
+                        className="p-2 rounded-full bg-obsidian/85 border border-hairline text-silver hover:border-electric hover:text-electric transition-colors"
+                      >
+                        <Github size={16} aria-hidden="true" />
+                      </a>
+                      <a
+                        href={developer.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Janakeesh Hegde on LinkedIn"
+                        title="LinkedIn — linkedin.com/in/janakeesh-hegde"
+                        className="p-2 rounded-full bg-obsidian/85 border border-hairline text-silver hover:border-electric hover:text-electric transition-colors"
+                      >
+                        <Linkedin size={16} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-500"
-      >
-        <span className="text-xs uppercase tracking-widest">Scroll Down</span>
-        <motion.div 
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="w-5 h-8 border-2 border-slate-700 rounded-full flex justify-center pt-2"
+      {/* Bottom Tagline & Scroll Cue */}
+      <div className="max-w-7xl mx-auto w-full px-5 sm:px-8 relative z-10 pt-8 hidden sm:flex items-center justify-between gap-4 text-xs font-mono text-muted">
+        <span className="tracking-wide text-silver">{developer.tagline}</span>
+        <a
+          href="#about"
+          className="inline-flex items-center gap-2 uppercase tracking-[0.2em] text-silver hover:text-electric transition-colors shrink-0"
         >
-          <div className="w-1 h-2 bg-purple-500 rounded-full" />
-        </motion.div>
-      </motion.div>
+          <span>Scroll to explore</span>
+          <ArrowDown size={14} className="text-electric" aria-hidden="true" />
+        </a>
+      </div>
     </section>
   );
 };

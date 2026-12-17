@@ -1,239 +1,162 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence, useMotionTemplate, useMotionValue } from 'framer-motion';
+import { motion } from 'framer-motion';
+import { CheckCircle2, ExternalLink, Github, Layers } from 'lucide-react';
+import { featuredCaseStudy } from '../../data/portfolio';
 import { SectionHeading } from '../ui/SectionHeading';
-import { Button } from '../ui/Button';
-import { projects } from '../../data/portfolio';
-import { Github, ExternalLink, X, ArrowRight, CheckCircle2 } from 'lucide-react';
 
-interface ProjectModalProps {
-  project: typeof projects[0];
-  isOpen: boolean;
-  onClose: () => void;
-}
-
-const ProjectModal = ({ project, isOpen, onClose }: ProjectModalProps) => {
+export const Projects = () => {
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-xl"
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 40 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 40 }}
-            className="fixed inset-4 md:inset-10 lg:inset-20 z-[70] glass rounded-[2.5rem] overflow-hidden flex flex-col lg:flex-row shadow-[0_0_50px_-12px_rgba(168,85,247,0.3)] border-white/10"
-          >
-            {/* Close Button */}
-            <button 
-              onClick={onClose}
-              className="absolute top-8 right-8 p-3 rounded-full bg-white/5 border border-white/10 text-slate-400 hover:text-white hover:bg-white/10 transition-all z-20 backdrop-blur-md"
-            >
-              <X size={24} />
-            </button>
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="section-shell bg-obsidian border-b border-hairline relative overflow-hidden"
+    >
+      {/* Subtle Blue Atmospheric Depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(102,140,255,0.06)_0%,transparent_68%)]"
+      />
 
-            {/* Left Side - Image Showcase */}
-            <div className="lg:w-3/5 h-64 lg:h-full relative overflow-hidden group bg-slate-900">
-              <img 
-                src={project.image} 
-                alt={project.title} 
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/60 via-transparent to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-slate-950 to-transparent">
-                <div className="flex gap-3">
-                   {project.tech.map((t) => (
-                    <span key={t} className="px-3 py-1 text-[10px] font-bold rounded-full bg-white/10 text-white border border-white/20 uppercase tracking-tighter backdrop-blur-md">
-                      {t}
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+        <SectionHeading
+          index="04"
+          eyebrow="Featured Case Study"
+          title="Featured Project"
+          headingId="projects-heading"
+          subtitle="Full-stack civic reporting and management system architected with MERN, Python, Socket.IO, and intelligent workflow automation."
+        />
+
+        {/* Flagship Smarteye Case Study */}
+        <motion.article
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.6 }}
+          className="luxury-surface rounded-3xl overflow-hidden"
+        >
+          {/* Top Visual + Header */}
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-7 min-w-0 p-4 sm:p-5 bg-navy/70 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-center">
+              <div className="luxury-frame rounded-2xl overflow-hidden">
+                <div className="px-4 py-2.5 bg-navy border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="h-2 w-2 rounded-full bg-ice" aria-hidden="true" />
+                    <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.16em] text-platinum">
+                      Featured Case Study
                     </span>
-                  ))}
+                  </div>
+                  <span className="text-[11px] sm:text-xs font-mono text-silver truncate max-w-full">
+                    janakeeshhegde.github.io/SmartEye
+                  </span>
+                </div>
+                <div className="relative aspect-[16/10] overflow-hidden bg-obsidian">
+                  <img
+                    src={featuredCaseStudy.image}
+                    alt="Smarteye AI-Powered Smart Civic Issue Reporting & Management System interface"
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
               </div>
             </div>
 
-            {/* Right Side - Content & Details */}
-            <div className="lg:w-2/5 p-8 lg:p-12 overflow-y-auto space-y-10 bg-slate-950/50 relative">
+            <div className="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
-                <h3 className="text-3xl lg:text-4xl font-bold text-white leading-tight">
-                  {project.title}
+                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-electric">
+                  <Layers size={14} aria-hidden="true" />
+                  <span>Full-Stack &amp; AI System</span>
+                </div>
+
+                <h3 className="font-serif text-3xl sm:text-4xl font-medium text-platinum leading-tight">
+                  {featuredCaseStudy.title}
                 </h3>
-                <p className="text-slate-400 leading-relaxed text-lg">
-                  {project.description}
+                <p className="text-sm font-medium text-ice">
+                  {featuredCaseStudy.subtitle}
+                </p>
+                <p className="text-sm sm:text-base text-silver leading-relaxed">
+                  {featuredCaseStudy.overview}
                 </p>
               </div>
 
-              <div className="space-y-8">
-                <div className="space-y-4">
-                  <h4 className="text-sm font-bold text-slate-500 uppercase tracking-[0.2em] flex items-center gap-2">
-                    <CheckCircle2 className="text-green-400" size={16} />
-                    Key Deliverables
-                  </h4>
-                  <ul className="grid grid-cols-1 gap-3">
-                    {project.features.map((feature, i) => (
-                      <li key={i} className="flex items-start gap-3 text-slate-400">
-                        <div className="mt-1.5 h-1.5 w-1.5 rounded-full bg-purple-500 shrink-0" />
-                        <span className="text-sm">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+              <div className="space-y-5">
+                <div className="flex flex-wrap gap-2">
+                  {featuredCaseStudy.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3 py-1 rounded-full text-xs font-mono bg-navy border border-hairline text-silver"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-3 pt-2">
+                  <a
+                    href={featuredCaseStudy.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-electric text-obsidian text-xs font-semibold uppercase tracking-wider hover:bg-electric-hover transition-colors shadow-[0_10px_28px_rgba(102,140,255,0.22)]"
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                  <a
+                    href={featuredCaseStudy.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-navy border border-hairline text-platinum text-xs font-semibold uppercase tracking-wider hover:border-electric/60 hover:text-electric transition-colors"
+                  >
+                    <Github size={14} aria-hidden="true" />
+                    <span>GitHub Repo</span>
+                  </a>
                 </div>
               </div>
-
-              <div className="flex flex-col sm:flex-row gap-4 pt-8 border-t border-white/10">
-                <Button variant="primary" className="flex-1 h-14 rounded-2xl" onClick={() => window.open(project.demo, '_blank')}>
-                  Launch App <ExternalLink className="ml-2 w-4 h-4" />
-                </Button>
-                <Button variant="secondary" className="flex-1 h-14 rounded-2xl bg-white/5 border-white/10 hover:bg-white/10" onClick={() => window.open(project.github, '_blank')}>
-                  Repository <Github className="ml-2 w-4 h-4" />
-                </Button>
-              </div>
             </div>
-          </motion.div>
-        </>
-      )}
-    </AnimatePresence>
-  );
-};
-
-const ProjectCard = ({ project, idx, onOpen }: { project: typeof projects[0], idx: number, onOpen: (p: typeof projects[0]) => void }) => {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  function onMouseMove({ currentTarget, clientX, clientY }: React.MouseEvent) {
-    const { left, top } = currentTarget.getBoundingClientRect();
-    mouseX.set(clientX - left);
-    mouseY.set(clientY - top);
-  }
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: idx * 0.1, duration: 0.5 }}
-      onMouseMove={onMouseMove}
-      onClick={() => onOpen(project)}
-      className="group relative flex flex-col h-full rounded-[2rem] bg-slate-900/50 border border-white/5 overflow-hidden cursor-pointer hover:border-purple-500/30 transition-all duration-500"
-    >
-      {/* Spotlight Effect */}
-      <motion.div
-        className="pointer-events-none absolute -inset-px rounded-[2rem] opacity-0 transition duration-300 group-hover:opacity-100"
-        style={{
-          background: useMotionTemplate`
-            radial-gradient(
-              650px circle at ${mouseX}px ${mouseY}px,
-              rgba(168, 85, 247, 0.15),
-              transparent 80%
-            )
-          `,
-        }}
-      />
-
-      {/* Card Content */}
-      <div className="relative h-64 overflow-hidden">
-        <img 
-          src={project.image} 
-          alt={project.title} 
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-        
-        {/* Floating Badges */}
-        <div className="absolute top-6 left-6 flex gap-2">
-        </div>
-
-        <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-           <div className="flex flex-wrap gap-2">
-            {project.tech.slice(0, 3).map((t) => (
-              <span key={t} className="px-2 py-0.5 text-[9px] font-bold rounded-md bg-white/10 text-white border border-white/20 uppercase tracking-wider backdrop-blur-md">
-                {t}
-              </span>
-            ))}
           </div>
-        </div>
-      </div>
 
-      <div className="p-8 flex-1 flex flex-col space-y-4">
-        <h3 className="text-2xl font-bold text-white group-hover:text-purple-400 transition-colors duration-300">
-          {project.title}
-        </h3>
-        <p className="text-slate-400 text-sm leading-relaxed line-clamp-3">
-          {project.description}
-        </p>
-        
-        <div className="mt-auto pt-6 flex items-center justify-between group/btn">
-          <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500 group-hover:text-purple-400 transition-colors">
-            Case Study
-          </span>
-          <div className="h-10 w-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-purple-500 group-hover:border-purple-500 transition-all duration-300">
-            <ArrowRight size={18} className="text-slate-400 group-hover:text-white transition-colors" />
+          {/* Problem / Solution / Features Architectural Grid */}
+          <div className="border-t border-hairline grid grid-cols-1 lg:grid-cols-12">
+            <div className="lg:col-span-4 p-7 sm:p-8 border-b lg:border-b-0 lg:border-r border-hairline space-y-3">
+              <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-electric">
+                01 / Problem Statement
+              </h4>
+              <p className="text-sm text-silver leading-relaxed">
+                {featuredCaseStudy.problem}
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 p-7 sm:p-8 border-b lg:border-b-0 lg:border-r border-hairline space-y-3">
+              <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-electric">
+                02 / Engineered Solution
+              </h4>
+              <p className="text-sm text-silver leading-relaxed">
+                {featuredCaseStudy.solution}
+              </p>
+            </div>
+
+            <div className="lg:col-span-4 p-7 sm:p-8 space-y-4">
+              <h4 className="text-xs font-mono uppercase tracking-[0.2em] text-ice">
+                03 / Core Capabilities
+              </h4>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5">
+                {featuredCaseStudy.features.map((feature) => (
+                  <li
+                    key={feature}
+                    className="flex items-start gap-2 text-xs sm:text-sm text-platinum/95"
+                  >
+                    <CheckCircle2
+                      size={14}
+                      className="text-electric mt-0.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </div>
+        </motion.article>
       </div>
-    </motion.div>
-  );
-};
-
-export const Projects = () => {
-  const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
-
-  return (
-    <section id="projects" component-name="Projects" className="section-padding relative overflow-hidden bg-slate-950/30" aria-labelledby="projects-heading">
-      <h2 id="projects-heading" className="sr-only">My Projects Showcase</h2>
-      {/* Decorative Background Elements */}
-      <div className="absolute top-1/3 -right-24 w-96 h-96 bg-purple-600/10 rounded-full blur-[120px]" />
-      <div className="absolute bottom-1/4 -left-24 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px]" />
-
-      <div className="container mx-auto relative z-10">
-        <SectionHeading 
-          title="Projects" 
-          subtitle="Engineering sophisticated solutions with a primary focus on modular architecture, performance optimization, and refined user interfaces."
-        />
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-          {projects.map((project, idx) => (
-            <ProjectCard 
-              key={project.id} 
-              project={project} 
-              idx={idx} 
-              onOpen={setSelectedProject} 
-            />
-          ))}
-        </div>
-
-        {/* View All Projects CTA */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-20 text-center"
-        >
-          <div className="inline-block p-[1px] rounded-2xl bg-gradient-to-r from-purple-500/20 via-blue-500/20 to-purple-500/20">
-            <Button 
-              variant="secondary" 
-              size="lg" 
-              className="rounded-2xl px-10 h-16 bg-slate-950/50 border-white/5 hover:bg-slate-900 transition-all group"
-              onClick={() => window.open('https://github.com/JanakeeshHd', '_blank')}
-            >
-              Discover More on GitHub 
-              <Github className="ml-3 w-5 h-5 group-hover:scale-110 transition-transform" />
-            </Button>
-          </div>
-        </motion.div>
-      </div>
-
-      {selectedProject && (
-        <ProjectModal 
-          project={selectedProject} 
-          isOpen={!!selectedProject} 
-          onClose={() => setSelectedProject(null)} 
-        />
-      )}
     </section>
   );
 };
